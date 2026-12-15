@@ -1,0 +1,11 @@
+import {notFound} from 'next/navigation';
+import Link from 'next/link';
+import {ArrowLeft,ArrowUpRight} from 'lucide-react';
+import {Photo,Label,Button,Checklist,Workflow,CTA,ImageNote} from '@/components/UIKit';
+import {services} from '@/lib/content';
+import {pageMeta} from '@/lib/metadata';
+type Props={params:Promise<{slug:string}>};
+export const dynamicParams=false;
+export function generateStaticParams(){return services.map(({slug})=>({slug}));}
+export async function generateMetadata({params}:Props){const {slug}=await params;const s=services.find(s=>s.slug===slug);return s?pageMeta(s.name,s.short,'/services/'+s.slug):{};}
+export default async function Service({params}:Props){const {slug}=await params;const s=services.find(s=>s.slug===slug);if(!s)notFound();const related=services.filter(x=>x.category===s.category&&x.slug!==s.slug).slice(0,3);const quote='/quote?service='+encodeURIComponent(s.name);return <><div className="container breadcrumb"><Link href="/services"><ArrowLeft size={17}/> All solutions</Link><span>/</span><span>{s.category}</span></div><section className="container detail-mast"><div className="detail-heading"><Label>{s.category}</Label><h1>{s.name}</h1><p>{s.intro}</p><Button href={quote}>Request a tailored quote</Button></div><Photo image={s.image} alt={s.alt} className="detail-photo" priority/></section><section className="detail-benefits"><div className="container detail-benefits-grid"><div><h2>What a tailored plan can achieve.</h2><p>Planning objectives, not guaranteed or currently confirmed service levels.</p></div><Checklist items={s.benefits}/></div></section><section className="section container detail-flow"><div><Label>Typical workflow</Label><h2>How it<br/>can work.</h2><p>Availability, capacity, pricing, handling and coverage are confirmed after reviewing your requirements.</p><Button href={quote} variant="outline">Discuss your requirements</Button></div><Workflow items={s.workflow.map(title=>({title,desc:''}))}/></section>{related.length>0&&<section className="container related-solutions"><h2>Related solutions</h2><div className="industry-index">{related.map(x=><Link href={'/services/'+x.slug} key={x.slug}>{x.name}<ArrowUpRight size={18}/></Link>)}</div></section>}<div className="container"><ImageNote/></div><CTA title={'Discuss '+s.name.toLowerCase()+'.'} href={quote}/></>}

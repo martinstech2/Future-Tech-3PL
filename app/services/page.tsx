@@ -1,0 +1,8 @@
+import Link from 'next/link';
+import {ArrowUpRight} from 'lucide-react';
+import {Photo,Button,Label,CTA,ImageNote} from '@/components/UIKit';
+import {services} from '@/lib/content';
+import {pageMeta} from '@/lib/metadata';
+export const metadata=pageMeta('Logistics Solutions','Explore 12 logistics, warehousing, fulfillment and transportation solutions tailored to your business needs.','/services');
+const groups=['Integrated logistics','Warehouse operations','Fulfillment','Transportation'];
+export default function Services(){return <><section className="container service-mast"><div><Label>Solutions</Label><h1>Every movement.<br/>A better plan.</h1></div><div><p>Explore a connected approach to warehousing, fulfillment, inventory and shipment coordination. Solutions are assessed against your requirements and confirmed availability.</p><Button/></div><Photo image="services-hero.webp" alt="Industrial warehouse with large stacks of cardboard cartons" className="service-banner" priority sizes="94vw"/></section><section className="section container service-directory"><div className="directory-nav"><h2>Find the right<br/>solution.</h2><p>Explore services by the role they play in your supply chain.</p>{groups.map((g,i)=><a key={g} href={'#group-'+i}>{g}<ArrowUpRight size={16}/></a>)}</div><div>{groups.map((g,i)=><section className="directory-group" id={'group-'+i} key={g}><h2>{g}</h2>{services.filter(s=>s.category===g).map(s=><Link href={'/services/'+s.slug} key={s.slug} data-reveal><span className="ordinal">{String(services.indexOf(s)+1).padStart(2,'0')}</span><div><h3>{s.name}</h3><p>{s.short}</p></div><ArrowUpRight/></Link>)}</section>)}</div></section><div className="container"><ImageNote/></div><CTA/></>}

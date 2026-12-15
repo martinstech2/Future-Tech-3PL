@@ -1,0 +1,7 @@
+import {Photo,Label,Button,CTA,ImageNote} from '@/components/UIKit';
+import {industries} from '@/lib/content';
+import {pageMeta} from '@/lib/metadata';
+import Link from 'next/link';
+import {ArrowUpRight} from 'lucide-react';
+export const metadata=pageMeta('Industries','Explore industry-specific logistics, inventory and fulfillment planning for eight business sectors.','/industries');
+export default function Industries(){return <><section className="industry-mast container"><Label>Industries</Label><div><h1>Different products.<br/>Different journeys.</h1><p>Different products, channels and customers require different operating models. Let’s determine the right storage, packing and shipping approach for yours.</p></div><div className="industry-anchors">{industries.map((i,n)=><a key={i.name} href={'#industry-'+(n+1)}>{i.name}<ArrowUpRight size={14}/></a>)}</div></section><section className="container industry-mosaic">{industries.map((i,n)=><article className={'industry-tile tile-'+(n+1)} id={'industry-'+(n+1)} key={i.name} data-reveal><Photo image={i.image} alt={i.alt} sizes="(max-width:760px) 94vw, 48vw"/><div className="tile-text"><span className="ordinal">0{n+1}</span><div><h2>{i.name}</h2><p>{i.desc}</p><Link className="text-link" href={'/quote?business='+encodeURIComponent(i.name)}>Discuss your needs <ArrowUpRight size={16}/></Link></div></div></article>)}</section><div className="container"><ImageNote/></div><CTA/></>}
