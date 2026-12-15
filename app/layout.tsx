@@ -1,6 +1,8 @@
 import type {Metadata} from 'next';
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/dm-sans';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource-variable/ibm-plex-sans';
 import './globals.css';
 import {brand} from '@/lib/brand';
 import Header from '@/components/Header';

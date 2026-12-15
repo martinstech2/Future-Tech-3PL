@@ -9,7 +9,7 @@ npm run typecheck
 npm test
 npm run build
 ```
-Node 22 recommended. TypeScript, Tailwind CSS, self-hosted fonts, Next Image, reusable components and generated illustrative photos.
+Node 22 recommended. TypeScript, Tailwind CSS, self-hosted fonts, Next Image, reusable components and licensed real stock photography.
 
 ## Launch configuration
 - Configure public production `SITE_URL` after domain confirmation. Preview environments deliberately remain noindex.
@@ -18,7 +18,7 @@ Node 22 recommended. TypeScript, Tailwind CSS, self-hosted fonts, Next Image, re
 - Inquiry delivery requires `RESEND_API_KEY`, `INQUIRY_FROM` (verified sending identity), `INQUIRY_TO` (confirmed business recipient). Copy .env.example to .env.local for development. Never expose secrets. If any delivery variable is absent, the forms are clearly disabled and the API returns HTTP 503 for a valid inquiry. No data is silently discarded or represented as delivered.
 - Before activating email delivery, finalize privacy notice, review regulatory requirements and configure an edge rate limit / abuse protection for POST /api/inquiry. The API applies validation, honeypot, request origin/size checking and a provider timeout. No inquiry data is stored by the app. No live email test can be run without confirmed email configuration.
 - Confirm all operational capabilities, coverage, carriers, handling conditions, service levels and integrations before public launch; the current content uses inquiry/scoping language.
-- Replace illustrative photography with genuine company photography when available; all photo assets are original AI-generated illustrations, not actual facilities or staff.
+- All 29 photo assets are real, licensed Pexels photographs. See PHOTO-CREDITS.md for source links and dimensions. They do not depict confirmed Future Tech 3PL facilities or staff. No photograph is reused in a rendered page section.
 - Testimonials intentionally omit fabricated customer statements and metrics.
 
 ## Business model research
