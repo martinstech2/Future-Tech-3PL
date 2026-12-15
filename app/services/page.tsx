@@ -1,0 +1,5 @@
+import {PageHero,Intro,ServiceCard,CTA,ImageNote} from '@/components/UIKit';
+import {services} from '@/lib/content';
+import {pageMeta} from '@/lib/metadata';
+export const metadata=pageMeta('Logistics Solutions','Explore 12 logistics, warehousing, fulfillment and transportation solutions tailored to your business needs.','/services');
+export default function Services(){return <><PageHero label="Our solutions" title="Logistics, built around your business." description="Explore a connected approach to warehousing, fulfillment, inventory and shipment coordination. Each solution is subject to assessed requirements and confirmed availability." image="services-hero.webp" alt="Illustrative logistics distribution warehouse"/><section className="section container"><Intro label="Explore our capabilities" title="Find the right solution for your next move." description="Choose a service to learn how its typical workflow can be scoped around your products and destinations."/><div className="service-grid full-service-grid">{services.map((s,i)=><ServiceCard service={s} index={i} key={s.slug} photo/>)}</div><ImageNote/></section><CTA/></>}

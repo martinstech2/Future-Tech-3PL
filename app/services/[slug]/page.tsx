@@ -1,0 +1,11 @@
+import {notFound} from 'next/navigation';
+import Link from 'next/link';
+import {ArrowLeft,ArrowUpRight} from 'lucide-react';
+import {PageHero,Intro,Checklist,Workflow,CTA,ImageNote} from '@/components/UIKit';
+import {services} from '@/lib/content';
+import {pageMeta} from '@/lib/metadata';
+type Props={params:Promise<{slug:string}>};
+export const dynamicParams=false;
+export function generateStaticParams(){return services.map(({slug})=>({slug}));}
+export async function generateMetadata({params}:Props){const {slug}=await params;const s=services.find(s=>s.slug===slug);return s?pageMeta(s.name,s.short,'/services/'+s.slug):{};}
+export default async function Service({params}:Props){const {slug}=await params;const s=services.find(s=>s.slug===slug);if(!s)notFound();const related=services.filter(x=>x.category===s.category&&x.slug!==s.slug).slice(0,3);return <><div className="container breadcrumb"><Link href="/services"><ArrowLeft size={16}/> All solutions</Link><span>/</span><span>{s.name}</span></div><PageHero label={s.category} title={s.name} description={s.intro} image={s.image} alt={s.alt}/><section className="section container"><Intro label="Service benefits" title="A clearer path to better operations." description="These are planning objectives, not guarantees or currently confirmed service levels."/><div className="benefit-detail"><Checklist items={s.benefits}/><div className="scope-box"><h3>Let's confirm the fit.</h3><p>Actual service availability, capacity, pricing, handling conditions and coverage are confirmed after reviewing your requirements.</p><Link className="text-link" href={'/quote?service='+encodeURIComponent(s.name)}>Request a tailored quote <ArrowUpRight size={18}/></Link></div></div></section><section className="section soft"><div className="container"><Intro label="Typical workflow" title="How the process can work."/><Workflow items={s.workflow.map((title)=>({title,desc:''}))}/></div></section>{related.length>0&&<section className="section container"><Intro label="Related solutions" title="Connect your operations."/><div className="industry-index">{related.map(x=><Link href={'/services/'+x.slug} key={x.slug}>{x.name}<ArrowUpRight size={18}/></Link>)}</div></section>}<div className="container"><ImageNote/></div><CTA title={'Discuss '+s.name.toLowerCase()+'.'}/></>}
